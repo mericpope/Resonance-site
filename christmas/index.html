@@ -165,13 +165,14 @@ summary::-webkit-details-marker{display:none}
 summary span{color:#F2C14E;font-size:22px}
 details p{margin:8px 0 0}
 .signoff{margin-top:40px;font-size:17px;color:#EEF2F7}
+.site-nav-bar{position:sticky;top:0;z-index:50;background:#0F1722;box-shadow:0 0 0 100vmax #0F1722;clip-path:inset(0 -100vmax -1px)}.site-nav-bar.scrolled{box-shadow:0 0 0 100vmax #0F1722,0 1px 0 100vmax rgba(238,242,247,0.08)}.site-nav-bar .site-nav{transition:padding .2s}.site-nav-bar.scrolled .site-nav{padding-top:12px!important;padding-bottom:12px!important}html{scroll-padding-top:88px}html body .site-nav-bar.site-nav-bar{position:sticky;z-index:50}
 </style>
 </head>
 <body class="xmas">
 <div class="snow far" aria-hidden="true"></div><div class="snow" aria-hidden="true"></div>
 <div class="wrap">
 </div>
-<div class="site-nav" style="max-width:1180px;margin:0 auto;padding:28px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<div class="site-nav-bar"><div class="site-nav" style="max-width:1180px;margin:0 auto;padding:28px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
 <a href="/" style="display:flex;align-items:center;gap:12px;color:#EEF2F7">
 <svg viewBox="0 0 400 440" width="34" height="37" role="img" aria-label="Resonance logo: Big Ben and the Empire State Building joined along a diagonal">
 <defs>
@@ -195,7 +196,7 @@ details p{margin:8px 0 0}
 <a class="nav-link" href="https://sharedresonance.app" style="padding:12px 0">Open the app</a>
 <a class="nav-cta" href="#christmas-form" style="padding:12px 20px;border:1.5px solid #F2C14E;border-radius:999px;color:#F2C14E;font-weight:700">Remind me</a>
 </div>
-</div>
+</div></div>
 <div class="hero">
 <div class="hero-text">
 <div class="eyebrow">December on Resonance</div>
@@ -299,5 +300,6 @@ details p{margin:8px 0 0}
   document.querySelectorAll('.money[data-usd]').forEach(function (el) { el.textContent = el.getAttribute('data-usd'); });
 })();
 </script>
+<script>(function(){var b=document.querySelector(".site-nav-bar");if(!b)return;function f(){b.classList.toggle("scrolled",window.scrollY>8)}window.addEventListener("scroll",f,{passive:true});f()})();</script>
 </body>
 </html>

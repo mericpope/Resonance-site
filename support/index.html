@@ -51,13 +51,14 @@ footer a{color:#B8C6D8}
 .site-nav a{color:#B8C6D8;text-decoration:none}.site-nav a:hover{color:#F2C14E}.site-nav>a:first-child{color:#EEF2F7}.site-nav .nav-cta{color:#F2C14E}
 @media (max-width:720px){.site-nav{flex-wrap:nowrap!important;padding:20px 16px!important}.nav-link{display:none}.nav-cta{white-space:nowrap;padding:10px 14px!important;font-size:14px}.site-nav>a:first-child span{font-size:20px!important}.site-nav>a:first-child svg{width:28px;height:31px}}
 @media (max-width:350px){.site-nav>a:first-child{gap:8px!important}.site-nav>a:first-child span{font-size:18px!important}.nav-cta{padding:9px 11px!important;font-size:13px}}
+.site-nav-bar{position:sticky;top:0;z-index:50;background:#0F1722;box-shadow:0 0 0 100vmax #0F1722;clip-path:inset(0 -100vmax -1px)}.site-nav-bar.scrolled{box-shadow:0 0 0 100vmax #0F1722,0 1px 0 100vmax rgba(238,242,247,0.08)}.site-nav-bar .site-nav{transition:padding .2s}.site-nav-bar.scrolled .site-nav{padding-top:12px!important;padding-bottom:12px!important}html{scroll-padding-top:88px}html body .site-nav-bar.site-nav-bar{position:sticky;z-index:50}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 </div>
-<div class="site-nav" style="max-width:1180px;margin:0 auto;padding:28px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<div class="site-nav-bar"><div class="site-nav" style="max-width:1180px;margin:0 auto;padding:28px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
 <a href="/" style="display:flex;align-items:center;gap:12px;color:#EEF2F7">
 <svg viewBox="0 0 400 440" width="34" height="37" role="img" aria-label="Resonance logo: Big Ben and the Empire State Building joined along a diagonal">
 <defs>
@@ -81,7 +82,7 @@ footer a{color:#B8C6D8}
 <a class="nav-link" href="https://sharedresonance.app" style="padding:12px 0">Open the app</a>
 <a class="nav-cta" href="/#join" style="padding:12px 20px;border:1.5px solid #F2C14E;border-radius:999px;color:#F2C14E;font-weight:700">Get early access</a>
 </div>
-</div>
+</div></div>
 <div class="wrap">
 
 <h1>Support</h1>
@@ -136,5 +137,6 @@ Tell us what phone you're on and what happened, and we'll get back to you.</p>
 </footer>
 
 </div>
+<script>(function(){var b=document.querySelector(".site-nav-bar");if(!b)return;function f(){b.classList.toggle("scrolled",window.scrollY>8)}window.addEventListener("scroll",f,{passive:true});f()})();</script>
 </body>
 </html>
