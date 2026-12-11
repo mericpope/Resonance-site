@@ -74,7 +74,22 @@ a{color:inherit;text-decoration:none}
 .clock.r{left:76%}
 .clock .t{font-family:'Instrument Serif',serif;font-size:150px;line-height:.9;letter-spacing:-.02em}
 .clock .t small{font-size:46px;letter-spacing:0;margin-left:6px}
-.clock .c{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-top:14px;opacity:.85}
+.clock .c{display:inline-flex;align-items:center;gap:9px;min-height:36px;margin-top:10px;padding:4px 14px 4px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tx) 38%,transparent);background:transparent;color:inherit;font:700 13px 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.clock .c::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.clock .c:hover,.clock .c[aria-expanded=true]{background:color-mix(in srgb,var(--tx) 12%,transparent)}
+.clock .c:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+.pick{position:absolute;z-index:60;width:320px;border-radius:18px;background:#F6F1E6;color:#0F1722;box-shadow:0 24px 60px rgba(0,0,0,.45);padding:12px}
+.pick[hidden],.pick-dim[hidden]{display:none}
+.pick .q{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;background:#fff;border:1.5px solid #0F1722}
+.pick input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:16px 'DM Sans',sans-serif;color:#0F1722}
+.pick ul{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow-y:auto}
+.pick li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:10px;font-size:16px;cursor:pointer}
+.pick li:hover{background:rgba(15,23,34,.06)}
+.pick li.on{background:rgba(242,193,78,.38)}
+.pick li b{font-weight:500;white-space:nowrap}
+.pick li em{font:400 20px 'Instrument Serif',serif;font-style:normal;color:#4A5568;white-space:nowrap}
+.pick li.none{color:#6B7585;cursor:default}
+.pick-dim{display:none}
 .seam{position:absolute;left:48%;top:0;bottom:0;width:6%;pointer-events:none}
 
 /* the line under the skies */
@@ -239,6 +254,10 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
  .skies .moon{width:34px;height:34px}.skies .sun{width:76px;height:76px}
  .skyline.l{display:none}.skyline.r{width:100%;height:110px}
  .clock{transform:none}.clock.l{left:20px;top:110px;bottom:auto;text-align:left}.clock.r{left:auto;right:20px;bottom:150px;text-align:right}
+ .pick{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+ .pick::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:rgba(15,23,34,.2);margin:0 auto 14px}
+ .pick ul{max-height:46vh}
+ .pick-dim{display:block;position:fixed;inset:0;z-index:59;background:rgba(5,8,14,.55)}
  .clock .t{font-size:96px}.clock .t small{font-size:30px}
  .intro{grid-template-columns:1fr;gap:28px;padding:48px 20px 64px}.intro h1{font-size:56px}
  .join input{height:50px}.join button{height:50px;padding:0 18px;font-size:15px}
@@ -292,14 +311,14 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
   <div class="moon"></div>
   <div class="sun"></div>
   <svg class="skyline l" viewBox="0 0 700 150" preserveAspectRatio="none"><path d="M0 150V96h40v-20h30v20h26V60h22v36h30V84h40v-30h8V20h6v34h8v42h34V70h50v26h40V50l14-14 14 14v46h36V80h60v24h44V66h36v84Z"/></svg>
-  <div class="clock l"><div class="t">9:05<small>pm</small></div><div class="c">London</div></div>
+  <div class="clock l"><div class="t">9:05<small>pm</small></div><button type="button" class="c" aria-haspopup="dialog" aria-expanded="false">London</button></div>
  </div>
  <div class="sky b" data-p="dusk">
   <div class="stars"></div>
   <div class="moon"></div>
   <div class="sun"></div>
   <svg class="skyline r" viewBox="0 0 650 150" preserveAspectRatio="none"><path d="M0 150V88h50V60h34v28h30V30h24v-4h8V0h4v26h8v4h24v58h40V48h46v40h30V70h56v18h40V40h30v48h60V76h52v74Z"/></svg>
-  <div class="clock r"><div class="t">4:05<small>pm</small></div><div class="c">New York</div></div>
+  <div class="clock r"><div class="t">4:05<small>pm</small></div><button type="button" class="c" aria-haspopup="dialog" aria-expanded="false">New York</button></div>
  </div>
 </section>
 
@@ -511,8 +530,20 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
   });
   if (!theirs) return;
 
+  // A city you pick is kept in this browser only, so your pair is still there next time.
+  var KEY = 'resonance.skies';
+  var all = CITIES.map(city);
+  if (!all.some(function (o) { return o.name === mine.name; })) all.push(mine);
+  all.sort(function (x, y) { return x.name.localeCompare(y.name); });
+  var pair = [mine, theirs];
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && saved.length === 2) saved.forEach(function (n, i) { all.forEach(function (o) { if (o.name === n) pair[i] = o; }); });
+  } catch (e) {}
+
   var skies = document.getElementById('skies');
   var sides = [document.querySelector('.sky.a'), document.querySelector('.sky.b')];
+  var buttons = sides.map(function (s) { return s.querySelector('.c'); });
   var small = document.querySelectorAll('#clocks > div');
 
   // stars for whichever side is at night
@@ -522,11 +553,15 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
     box.innerHTML = html;
   });
 
+  function clockOf(c, d) {
+    var p = parts(c.tz, d), h = p.hour % 24, m = p.minute;
+    return { h: h, m: m, time: ((h + 11) % 12 + 1) + ':' + (m < 10 ? '0' : '') + m, ampm: h < 12 ? 'am' : 'pm' };
+  }
+
   function show() {
     var d = new Date(), labels = [];
-    [mine, theirs].forEach(function (c, i) {
-      var p = parts(c.tz, d), h = p.hour % 24, m = p.minute;
-      var time = ((h + 11) % 12 + 1) + ':' + (m < 10 ? '0' : '') + m, ampm = h < 12 ? 'am' : 'pm';
+    pair.forEach(function (c, i) {
+      var k = clockOf(c, d), h = k.h, m = k.m;
       var look = h < 5 || h >= 21 ? 'night' : h < 8 ? 'dawn' : h < 17 ? 'day' : 'dusk';
       var part = h < 5 || h >= 21 ? 'night' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
       sides[i].setAttribute('data-p', look);
@@ -534,18 +569,119 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
       var t = h + m / 60, sun = t >= 5 && t < 21, f = sun ? (t - 5) / 16 : ((t + 3) % 24) / 8;
       sides[i].style.setProperty('--x', f.toFixed(3));
       sides[i].style.setProperty('--h', (Math.sin(Math.PI * f) * (sun ? 1 : 0.85)).toFixed(3));
-      sides[i].querySelector('.t').innerHTML = time + '<small>' + ampm + '</small>';
-      sides[i].querySelector('.c').textContent = c.name;
+      sides[i].querySelector('.t').innerHTML = k.time + '<small>' + k.ampm + '</small>';
+      buttons[i].textContent = c.name;
+      buttons[i].setAttribute('aria-label', c.name + ', change city');
       if (small[i]) {
-        small[i].querySelector('b').innerHTML = time + '<small>' + ampm + '</small>';
+        small[i].querySelector('b').innerHTML = k.time + '<small>' + k.ampm + '</small>';
         small[i].querySelector('span').textContent = c.name + ' · ' + part;
       }
-      labels.push(c.name + ' at ' + time + ' ' + ampm);
+      labels.push(c.name + ' at ' + k.time + ' ' + k.ampm);
     });
     skies.setAttribute('aria-label', labels.join(', '));
   }
   show();
   setInterval(show, 20000);
+
+  // choosing a city: a list under the name on a computer, a sheet from the bottom on a phone
+  var dim = document.createElement('div');
+  dim.className = 'pick-dim';
+  dim.hidden = true;
+  var pick = document.createElement('div');
+  pick.className = 'pick';
+  pick.hidden = true;
+  pick.setAttribute('role', 'dialog');
+  pick.setAttribute('aria-label', 'Choose a city');
+  pick.innerHTML = '<label class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>' +
+    '<input type="search" placeholder="Search cities" aria-label="Search cities" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pick-list"></label><ul id="pick-list" role="listbox"></ul>';
+  document.body.appendChild(dim);
+  document.body.appendChild(pick);
+  var input = pick.querySelector('input'), list = pick.querySelector('ul'), side = -1, active = 0, shown = [];
+
+  function fold(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function fill() {
+    var q = fold(input.value.trim()), d = new Date();
+    shown = all.filter(function (o) { return !q || fold(o.name).indexOf(q) >= 0; });
+    if (q) shown.sort(function (x, y) { return (fold(x.name).indexOf(q) === 0 ? 0 : 1) - (fold(y.name).indexOf(q) === 0 ? 0 : 1) || x.name.localeCompare(y.name); });
+    if (active >= shown.length) active = 0;
+    list.textContent = '';
+    shown.forEach(function (o, i) {
+      var li = document.createElement('li'), b = document.createElement('b'), em = document.createElement('em'), k = clockOf(o, d);
+      li.id = 'pick-' + i;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', i === active ? 'true' : 'false');
+      if (i === active) li.className = 'on';
+      b.textContent = o.name;
+      em.textContent = k.time + ' ' + k.ampm;
+      li.appendChild(b);
+      li.appendChild(em);
+      li.addEventListener('click', function () { choose(o); });
+      list.appendChild(li);
+    });
+    if (!shown.length) {
+      var none = document.createElement('li');
+      none.className = 'none';
+      none.textContent = 'No matches';
+      list.appendChild(none);
+    }
+    input.setAttribute('aria-activedescendant', shown.length ? 'pick-' + active : '');
+    var on = list.querySelector('.on');
+    if (on) on.scrollIntoView({ block: 'nearest' });
+  }
+  function open(i) {
+    side = i;
+    input.value = '';
+    active = Math.max(0, all.indexOf(pair[i]));
+    pick.hidden = false;
+    dim.hidden = false;
+    var r = buttons[i].getBoundingClientRect(), w = pick.offsetWidth;
+    var left = Math.min(Math.max(r.left + r.width / 2 - w / 2, 12), document.documentElement.clientWidth - w - 12);
+    pick.style.left = left + window.scrollX + 'px';
+    pick.style.top = r.bottom + window.scrollY + 10 + 'px';
+    buttons[i].setAttribute('aria-expanded', 'true');
+    fill();
+    input.focus({ preventScroll: true });
+  }
+  function close(back) {
+    if (side < 0) return;
+    pick.hidden = true;
+    dim.hidden = true;
+    buttons[side].setAttribute('aria-expanded', 'false');
+    if (back) buttons[side].focus();
+    side = -1;
+  }
+  function choose(o) {
+    var other = 1 - side;
+    if (pair[other].name === o.name) pair[other] = pair[side];
+    pair[side] = o;
+    try { localStorage.setItem(KEY, JSON.stringify([pair[0].name, pair[1].name])); } catch (e) {}
+    show();
+    close(true);
+  }
+
+  buttons.forEach(function (btn, i) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (side === i) close(false); else { close(false); open(i); }
+    });
+  });
+  input.addEventListener('input', function () { active = 0; fill(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!shown.length) return;
+      active = (active + (e.key === 'ArrowDown' ? 1 : shown.length - 1)) % shown.length;
+      fill();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (shown[active]) choose(shown[active]);
+    } else if (e.key === 'Escape') {
+      close(true);
+    }
+  });
+  dim.addEventListener('click', function () { close(false); });
+  document.addEventListener('click', function (e) { if (side >= 0 && !pick.contains(e.target)) close(false); });
+  window.addEventListener('resize', function () { close(false); });
 })();
 </script>
 <script>
