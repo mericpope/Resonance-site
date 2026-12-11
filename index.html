@@ -44,17 +44,32 @@ a{color:inherit;text-decoration:none}
 /* 1. two skies, split like the logo */
 .skies{position:relative;height:720px;overflow:hidden}
 .sky{position:absolute;inset:0}
-.sky.ldn{background:radial-gradient(60% 50% at 22% 30%,rgba(127,178,240,.18),transparent 70%),linear-gradient(180deg,#0A1220 0%,#14243F 60%,#1E3358 100%);clip-path:polygon(0 0,48% 0,54% 100%,0 100%)}
-.sky.nyc{background:radial-gradient(55% 55% at 78% 40%,rgba(255,214,140,.55),transparent 70%),linear-gradient(180deg,#E9A85A 0%,#D9824F 45%,#8E5A62 100%);clip-path:polygon(48% 0,100% 0,100% 100%,54% 100%)}
+.sky.a{clip-path:polygon(0 0,48% 0,54% 100%,0 100%)}
+.sky.b{clip-path:polygon(48% 0,100% 0,100% 100%,54% 100%)}
+.sky[data-p=night]{background:radial-gradient(60% 50% at 30% 30%,rgba(127,178,240,.18),transparent 70%),linear-gradient(180deg,#0A1220 0%,#14243F 60%,#1E3358 100%);--tx:#EEF2F7;--sl:#081020}
+.sky[data-p=dawn]{background:radial-gradient(55% 45% at 30% 70%,rgba(255,214,160,.5),transparent 70%),linear-gradient(180deg,#6F7FB8 0%,#D99AA6 52%,#F5C79B 100%);--tx:#231E38;--sl:#4A3F5E}
+.sky[data-p=day]{background:radial-gradient(50% 45% at 50% 20%,rgba(255,250,230,.45),transparent 70%),linear-gradient(180deg,#3F82CF 0%,#7DB4E8 55%,#C9E2F6 100%);--tx:#0F1722;--sl:#2B4766}
+.sky[data-p=dusk]{background:radial-gradient(55% 55% at 70% 40%,rgba(255,214,140,.55),transparent 70%),linear-gradient(180deg,#E9A85A 0%,#D9824F 45%,#8E5A62 100%);--tx:#2A1714;--sl:#4B2A33}
 .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff}
-.moon{position:absolute;left:30%;top:150px;width:46px;height:46px;border-radius:50%;background:#F3EBD3;box-shadow:0 0 40px 8px rgba(243,235,211,.25)}
-.sun{position:absolute;right:16%;top:250px;width:120px;height:120px;border-radius:50%;background:#FFE3A6;box-shadow:0 0 90px 30px rgba(255,220,150,.6)}
+.stars,.moon,.sun{display:none}
+.sky[data-p=night] .stars,.sky[data-p=night] .moon{display:block}
+.sky[data-p=dawn] .sun,.sky[data-p=day] .sun,.sky[data-p=dusk] .sun{display:block}
+.moon{position:absolute;width:46px;height:46px;border-radius:50%;background:#F3EBD3;box-shadow:0 0 40px 8px rgba(243,235,211,.25)}
+.sun{position:absolute;width:120px;height:120px;border-radius:50%;background:#FFE3A6;box-shadow:0 0 90px 30px rgba(255,220,150,.6)}
+/* where the sun or moon sits follows the time there: low at rise and set, highest midway (--x across, --h up) */
+.moon,.sun{transform:translate(-50%,-50%);transition:left 1s,top 1s}
+.a .moon,.a .sun{left:calc(7% + var(--x,.5) * 34%);top:calc(80% - var(--h,.6) * 63%)}
+.b .moon,.b .sun{left:calc(59% + var(--x,.5) * 34%);top:calc(80% - var(--h,.6) * 63%)}
+.sky[data-p=dawn] .sun{background:#FFD9A0}
+.sky[data-p=day] .sun{width:90px;height:90px;background:#FFF6DC;box-shadow:0 0 80px 34px rgba(255,246,220,.7)}
 .skyline{position:absolute;bottom:0;height:150px}
+.skyline path{fill:var(--sl)}
 .skyline.l{left:0;width:56%}
 .skyline.r{right:0;width:52%}
 .clock{position:absolute;bottom:200px}
+.clock{color:var(--tx)}
 .clock.l{left:8%}
-.clock.r{right:8%;text-align:right;color:#2A1714}
+.clock.r{right:8%;text-align:right}
 .clock .t{font-family:'Instrument Serif',serif;font-size:150px;line-height:.9;letter-spacing:-.02em}
 .clock .t small{font-size:46px;letter-spacing:0;margin-left:6px}
 .clock .c{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-top:14px;opacity:.85}
@@ -215,9 +230,11 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
 @media (max-width:760px){
  .nav{padding:20px}.nav-r a:not(.pill){display:none}.nav-r .pill{padding:8px 14px;font-size:14px}
  .skies{height:620px}
- .sky.ldn{clip-path:polygon(0 0,100% 0,100% 46%,0 52%)}
- .sky.nyc{clip-path:polygon(0 52%,100% 46%,100% 100%,0 100%)}
- .moon{left:auto;right:16%;top:96px;width:34px;height:34px}.sun{right:-30px;top:auto;bottom:60px;width:110px;height:110px}
+ .sky.a{clip-path:polygon(0 0,100% 0,100% 46%,0 52%)}
+ .sky.b{clip-path:polygon(0 52%,100% 46%,100% 100%,0 100%)}
+ .skies .a .moon,.skies .a .sun{left:calc(12% + var(--x,.5) * 74%);top:calc(43% - var(--h,.6) * 25%)}
+ .skies .b .moon,.skies .b .sun{left:calc(12% + var(--x,.5) * 74%);top:calc(84% - var(--h,.6) * 26%)}
+ .skies .moon{width:34px;height:34px}.skies .sun{width:76px;height:76px}
  .skyline.l{display:none}.skyline.r{width:100%;height:110px}
  .clock.l{left:20px;top:110px;bottom:auto}.clock.r{right:20px;bottom:150px}
  .clock .t{font-size:96px}.clock .t small{font-size:30px}
@@ -267,16 +284,19 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
 </nav>
 
 <!-- 1 -->
-<section class="skies" aria-label="London at 9:05 pm, New York at 4:05 pm">
- <div class="sky ldn">
+<section class="skies" id="skies" aria-label="London at 9:05 pm, New York at 4:05 pm">
+ <div class="sky a" data-p="night">
   <div class="stars"><i style="left:10.1%;top:44.0%;opacity:0.58"></i><i style="left:35.5%;top:50.8%;opacity:0.29"></i><i style="left:18.0%;top:52.3%;opacity:0.83"></i><i style="left:25.8%;top:12.4%;opacity:0.65"></i><i style="left:30.8%;top:18.7%;opacity:0.61"></i><i style="left:5.0%;top:35.3%;opacity:0.35"></i><i style="left:16.4%;top:25.9%;opacity:0.72"></i><i style="left:37.0%;top:16.4%;opacity:0.77"></i><i style="left:38.9%;top:32.5%;opacity:0.75"></i><i style="left:42.0%;top:38.2%;opacity:0.32"></i><i style="left:18.3%;top:59.3%;opacity:0.32"></i><i style="left:35.9%;top:59.5%;opacity:0.40"></i><i style="left:18.6%;top:2.7%;opacity:0.81"></i><i style="left:34.6%;top:38.8%;opacity:0.60"></i><i style="left:7.8%;top:7.6%;opacity:0.63"></i><i style="left:6.3%;top:58.9%;opacity:0.53"></i><i style="left:1.9%;top:32.6%;opacity:0.57"></i><i style="left:14.8%;top:16.5%;opacity:0.39"></i><i style="left:16.9%;top:36.3%;opacity:0.85"></i><i style="left:28.2%;top:56.1%;opacity:0.38"></i><i style="left:20.7%;top:39.5%;opacity:0.45"></i><i style="left:14.5%;top:12.5%;opacity:0.70"></i><i style="left:29.5%;top:0.8%;opacity:0.78"></i><i style="left:37.7%;top:30.3%;opacity:0.34"></i><i style="left:11.1%;top:2.8%;opacity:0.83"></i><i style="left:17.8%;top:6.2%;opacity:0.71"></i><i style="left:29.7%;top:4.2%;opacity:0.82"></i><i style="left:18.8%;top:22.8%;opacity:0.81"></i><i style="left:5.1%;top:25.8%;opacity:0.33"></i><i style="left:8.6%;top:38.9%;opacity:0.84"></i><i style="left:1.4%;top:26.1%;opacity:0.77"></i><i style="left:3.4%;top:13.1%;opacity:0.39"></i><i style="left:34.6%;top:25.8%;opacity:0.54"></i><i style="left:19.0%;top:28.0%;opacity:0.27"></i><i style="left:24.7%;top:45.6%;opacity:0.44"></i><i style="left:23.5%;top:42.4%;opacity:0.69"></i><i style="left:35.6%;top:44.2%;opacity:0.66"></i><i style="left:33.0%;top:14.8%;opacity:0.62"></i><i style="left:35.5%;top:42.2%;opacity:0.82"></i><i style="left:15.3%;top:28.1%;opacity:0.29"></i><i style="left:40.2%;top:60.3%;opacity:0.50"></i><i style="left:34.5%;top:40.7%;opacity:0.48"></i><i style="left:17.9%;top:57.1%;opacity:0.50"></i><i style="left:10.5%;top:11.4%;opacity:0.80"></i><i style="left:32.4%;top:53.4%;opacity:0.44"></i><i style="left:7.5%;top:22.9%;opacity:0.25"></i></div>
   <div class="moon"></div>
-  <svg class="skyline l" viewBox="0 0 700 150" preserveAspectRatio="none"><path fill="#081020" d="M0 150V96h40v-20h30v20h26V60h22v36h30V84h40v-30h8V20h6v34h8v42h34V70h50v26h40V50l14-14 14 14v46h36V80h60v24h44V66h36v84Z"/></svg>
+  <div class="sun"></div>
+  <svg class="skyline l" viewBox="0 0 700 150" preserveAspectRatio="none"><path d="M0 150V96h40v-20h30v20h26V60h22v36h30V84h40v-30h8V20h6v34h8v42h34V70h50v26h40V50l14-14 14 14v46h36V80h60v24h44V66h36v84Z"/></svg>
   <div class="clock l"><div class="t">9:05<small>pm</small></div><div class="c">London</div></div>
  </div>
- <div class="sky nyc">
+ <div class="sky b" data-p="dusk">
+  <div class="stars"></div>
+  <div class="moon"></div>
   <div class="sun"></div>
-  <svg class="skyline r" viewBox="0 0 650 150" preserveAspectRatio="none"><path fill="#4B2A33" d="M0 150V88h50V60h34v28h30V30h24v-4h8V0h4v26h8v4h24v58h40V48h46v40h30V70h56v18h40V40h30v48h60V76h52v74Z"/></svg>
+  <svg class="skyline r" viewBox="0 0 650 150" preserveAspectRatio="none"><path d="M0 150V88h50V60h34v28h30V30h24v-4h8V0h4v26h8v4h24v58h40V48h46v40h30V70h56v18h40V40h30v48h60V76h52v74Z"/></svg>
   <div class="clock r"><div class="t">4:05<small>pm</small></div><div class="c">New York</div></div>
  </div>
 </section>
@@ -300,7 +320,7 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
  <div class="f wrap" style="--w:78%">
   <div class="gap"><i></i><span></span><i></i></div>
   <div class="ft"><h3>Both clocks</h3><p>Their time and yours, side by side, with the weather and the sky in each city. You always know if it's a good moment to call, or if they're already asleep.</p></div>
-  <div class="fv"><div class="clocks"><div><b>9:05<small>pm</small></b><span>London · clear, full moon</span></div><div><b>4:05<small>pm</small></b><span>New York · 11°, drizzle</span></div></div></div>
+  <div class="fv"><div class="clocks" id="clocks"><div><b>9:05<small>pm</small></b><span>London · evening</span></div><div><b>4:05<small>pm</small></b><span>New York · afternoon</span></div></div></div>
  </div>
 
  <div class="f wrap flip" style="--w:64%">
@@ -425,6 +445,107 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
  <span><b style="font-family:'Bricolage Grotesque';color:var(--text)">Shared Resonance</b> · © 2026</span>
  <div><a href="https://sharedresonance.app/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="https://sharedresonance.app">Open the app</a><a href="mailto:contact@sharedresonance.uk">contact@sharedresonance.uk</a></div>
 </footer>
+<script>
+// The two skies: your city comes from your time zone (the browser shares it; we never ask where you are).
+// The other side is the nearest big city more than four hours away from you.
+(function () {
+  var CITIES = [
+    ['London','Europe/London',51.5,-0.1],['Dublin','Europe/Dublin',53.3,-6.3],['Lisbon','Europe/Lisbon',38.7,-9.1],['Madrid','Europe/Madrid',40.4,-3.7],
+    ['Paris','Europe/Paris',48.9,2.4],['Brussels','Europe/Brussels',50.8,4.4],['Amsterdam','Europe/Amsterdam',52.4,4.9],['Berlin','Europe/Berlin',52.5,13.4],
+    ['Rome','Europe/Rome',41.9,12.5],['Vienna','Europe/Vienna',48.2,16.4],['Stockholm','Europe/Stockholm',59.3,18.1],['Warsaw','Europe/Warsaw',52.2,21],
+    ['Athens','Europe/Athens',38,23.7],['Kyiv','Europe/Kyiv',50.5,30.5,['Europe/Kiev']],['Istanbul','Europe/Istanbul',41,29],['Moscow','Europe/Moscow',55.8,37.6],
+    ['Casablanca','Africa/Casablanca',33.6,-7.6],['Lagos','Africa/Lagos',6.5,3.4],['Accra','Africa/Accra',5.6,-0.2],['Cairo','Africa/Cairo',30,31.2],
+    ['Nairobi','Africa/Nairobi',-1.3,36.8],['Johannesburg','Africa/Johannesburg',-26.2,28],['Riyadh','Asia/Riyadh',24.7,46.7],['Dubai','Asia/Dubai',25.2,55.3],
+    ['Tehran','Asia/Tehran',35.7,51.4],['Karachi','Asia/Karachi',24.9,67],['Mumbai','Asia/Kolkata',19.1,72.9,['Asia/Calcutta']],['Dhaka','Asia/Dhaka',23.8,90.4],
+    ['Bangkok','Asia/Bangkok',13.8,100.5],['Ho Chi Minh City','Asia/Ho_Chi_Minh',10.8,106.7,['Asia/Saigon']],['Jakarta','Asia/Jakarta',-6.2,106.8],
+    ['Singapore','Asia/Singapore',1.35,103.8],['Kuala Lumpur','Asia/Kuala_Lumpur',3.1,101.7],['Manila','Asia/Manila',14.6,121],['Hong Kong','Asia/Hong_Kong',22.3,114.2],
+    ['Shanghai','Asia/Shanghai',31.2,121.5],['Taipei','Asia/Taipei',25,121.6],['Seoul','Asia/Seoul',37.6,127],['Tokyo','Asia/Tokyo',35.7,139.7],
+    ['Perth','Australia/Perth',-31.9,115.9],['Brisbane','Australia/Brisbane',-27.5,153],['Sydney','Australia/Sydney',-33.9,151.2],['Melbourne','Australia/Melbourne',-37.8,145],
+    ['Auckland','Pacific/Auckland',-36.8,174.8],['Honolulu','Pacific/Honolulu',21.3,-157.9],['Vancouver','America/Vancouver',49.3,-123.1],
+    ['Los Angeles','America/Los_Angeles',34.1,-118.2],['Phoenix','America/Phoenix',33.4,-112.1],['Denver','America/Denver',39.7,-105],['Chicago','America/Chicago',41.9,-87.6],
+    ['Mexico City','America/Mexico_City',19.4,-99.1],['Toronto','America/Toronto',43.7,-79.4],['New York','America/New_York',40.7,-74],
+    ['Bogotá','America/Bogota',4.7,-74.1],['Lima','America/Lima',-12,-77],['Santiago','America/Santiago',-33.4,-70.7],
+    ['São Paulo','America/Sao_Paulo',-23.6,-46.6],['Buenos Aires','America/Argentina/Buenos_Aires',-34.6,-58.4,['America/Buenos_Aires']]
+  ];
+  // Your city can be anywhere; theirs is always one of the big ones.
+  var NOT_BIG = ['Dublin','Lisbon','Brussels','Amsterdam','Vienna','Stockholm','Warsaw','Athens','Kyiv','Casablanca','Accra','Kuala Lumpur','Taipei','Perth','Brisbane','Auckland','Honolulu','Vancouver','Phoenix','Denver'];
+  var REGION_LAT = { Europe: 50, Asia: 30, Africa: 5, America: 38, Australia: -30, Pacific: -15, Atlantic: 40, Indian: -10 };
+
+  function parts(tz, d) {
+    var o = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' })
+      .formatToParts(d).forEach(function (p) { o[p.type] = +p.value; });
+    return o;
+  }
+  function offset(tz, d) {
+    var p = parts(tz, d);
+    return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute) - Math.floor(d / 60000) * 60000) / 60000);
+  }
+  function km(a, b) {
+    var r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2), y = Math.sin((b.lon - a.lon) * r / 2);
+    return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a.lat * r) * Math.cos(b.lat * r) * y * y));
+  }
+  function city(c) { return { name: c[0], tz: c[1], lat: c[2], lon: c[3] }; }
+
+  var now = new Date(), tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var mine = null;
+  CITIES.forEach(function (c) { if (c[1] === tz || (c[4] && c[4].indexOf(tz) >= 0)) mine = city(c); });
+  if (!mine && /^[A-Za-z]+\/[A-Za-z_\/-]+$/.test(tz) && !/^Etc\//.test(tz)) {
+    try {
+      mine = { name: tz.split('/').pop().replace(/_/g, ' '), tz: tz, lat: REGION_LAT[tz.split('/')[0]] || 30, lon: offset(tz, now) / 4 };
+    } catch (e) { mine = null; }
+  }
+  if (!mine) mine = city(CITIES[0]);
+
+  var mineOff = offset(mine.tz, now), theirs = null, best = Infinity;
+  CITIES.forEach(function (c) {
+    var o = city(c);
+    if (o.name === mine.name || NOT_BIG.indexOf(o.name) >= 0) return;
+    var diff = Math.abs(offset(o.tz, now) - mineOff) % 1440;
+    if (Math.min(diff, 1440 - diff) <= 240) return;
+    var d = km(mine, o);
+    if (d < best) { best = d; theirs = o; }
+  });
+  if (!theirs) return;
+
+  var skies = document.getElementById('skies');
+  var sides = [document.querySelector('.sky.a'), document.querySelector('.sky.b')];
+  var small = document.querySelectorAll('#clocks > div');
+
+  // stars for whichever side is at night
+  sides.forEach(function (side) {
+    var box = side.querySelector('.stars'), html = '';
+    for (var i = 0; i < 60; i++) html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 80).toFixed(1) + '%;opacity:' + (0.25 + Math.random() * 0.6).toFixed(2) + '"></i>';
+    box.innerHTML = html;
+  });
+
+  function show() {
+    var d = new Date(), labels = [];
+    [mine, theirs].forEach(function (c, i) {
+      var p = parts(c.tz, d), h = p.hour % 24, m = p.minute;
+      var time = ((h + 11) % 12 + 1) + ':' + (m < 10 ? '0' : '') + m, ampm = h < 12 ? 'am' : 'pm';
+      var look = h < 5 || h >= 21 ? 'night' : h < 8 ? 'dawn' : h < 17 ? 'day' : 'dusk';
+      var part = h < 5 || h >= 21 ? 'night' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
+      sides[i].setAttribute('data-p', look);
+      // the sun is up from 5am to 9pm, the moon from 9pm to 5am; each climbs to its highest halfway
+      var t = h + m / 60, sun = t >= 5 && t < 21, f = sun ? (t - 5) / 16 : ((t + 3) % 24) / 8;
+      sides[i].style.setProperty('--x', f.toFixed(3));
+      sides[i].style.setProperty('--h', (Math.sin(Math.PI * f) * (sun ? 1 : 0.85)).toFixed(3));
+      sides[i].querySelector('.t').innerHTML = time + '<small>' + ampm + '</small>';
+      sides[i].querySelector('.c').textContent = c.name;
+      if (small[i]) {
+        small[i].querySelector('b').innerHTML = time + '<small>' + ampm + '</small>';
+        small[i].querySelector('span').textContent = c.name + ' · ' + part;
+      }
+      labels.push(c.name + ' at ' + time + ' ' + ampm);
+    });
+    skies.setAttribute('aria-label', labels.join(', '));
+  }
+  show();
+  setInterval(show, 20000);
+})();
+</script>
 <script>
 // Early-access sign-ups go to the Resonance database (SQL 0012: join_waitlist). The key below is
 // Supabase's public "anon" key: it can only call what the database explicitly allows.
