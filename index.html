@@ -148,10 +148,13 @@ a{color:inherit;text-decoration:none}
 
 /* 3. the mosaic */
 .mosaic{display:grid;grid-template-columns:1fr 1fr;min-height:720px}
-.mosaic .img{background:#0A0F16 url(mosaic.jpg) center/cover;position:relative}
-.loupe{position:absolute;right:12%;bottom:14%;width:210px;height:210px;border-radius:50%;border:6px solid var(--paper);background:url(mosaic.jpg) 62% 58%/1400px auto;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.mosaic .img{overflow:hidden;display:flex;align-items:center;justify-content:center;padding:72px 40px;background:radial-gradient(70% 60% at 50% 45%,#1B2740,#0A0F16)}
+/* the print at its real size, and a loupe that enlarges exactly the patch it sits over (2.2x, by the sun) */
+.print{position:relative;width:440px;max-width:100%;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.print img{display:block;width:100%;height:auto}
+.loupe{position:absolute;left:216px;top:246px;width:200px;height:200px;border-radius:50%;border:6px solid var(--paper);background:url(mosaic.jpg) -601px -667px/968px auto no-repeat;box-shadow:0 20px 60px rgba(0,0,0,.55)}
 .mosaic .txt{display:flex;flex-direction:column;justify-content:center;padding:80px 72px;background:var(--cream);color:var(--ink)}
-.mosaic h2{margin:0 0 26px;font-size:78px;line-height:.95}
+.mosaic h2{margin:0 0 26px;font-size:78px;line-height:.95;text-wrap:balance}
 .mosaic p{margin:0 0 16px;font-size:19px;line-height:1.6;color:#3A4658;max-width:460px}
 .count{display:flex;gap:3px;margin-top:22px;flex-wrap:wrap;max-width:420px}
 .count i{width:11px;height:11px;border-radius:2px;background:#D9CDB2}
@@ -168,7 +171,7 @@ a{color:inherit;text-decoration:none}
 .nots .yes a{color:var(--gold);text-decoration:underline}
 
 /* 5. Resonance+ as stamps */
-.plus{padding:0 0 120px}
+.plus{padding:0 0 96px}
 .plus .head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-top:1px solid rgba(255,255,255,.12);padding-top:56px;margin-bottom:44px}
 .plus h2{margin:0;font-size:60px;line-height:1}
 .plus h2 span{color:var(--gold)}
@@ -183,10 +186,12 @@ a{color:inherit;text-decoration:none}
 .plus .go{margin-top:40px;display:inline-block;padding:15px 26px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:700}
 
 /* 6. questions, plain */
-.qs{background:var(--ink2);padding:104px 0}
-.qs .wrap{display:grid;grid-template-columns:300px 1fr;gap:64px}
-.qs h2{margin:0;font-size:64px;line-height:1}
-.qa{display:grid;grid-template-columns:1fr 1fr;gap:36px 48px}
+.qs{background:var(--ink2);padding:96px 0 72px}
+.qs h2{margin:0 0 44px;font-size:64px;line-height:1}
+/* questions flow down three columns so short and long answers pack together */
+.qa{column-count:3;column-gap:56px}
+.qa>div{break-inside:avoid;margin:0 0 34px}
+@media (max-width:1060px){.qa{column-count:2}}
 .qa h3{margin:0 0 8px;font-size:18px}
 .qa p{margin:0;font-size:16px;line-height:1.6;color:var(--soft)}
 
@@ -272,13 +277,13 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
  .film .p{width:56px;height:56px}.tiles{gap:3px}.tiles i{width:24px;height:32px;font-size:14px}.sw i{width:20px;height:20px;border-radius:6px}
  .ticket b{font-size:20px}.ticket div{padding:8px 10px}.ticket{font-size:12px}
  .count{gap:2px;flex-wrap:nowrap}.count i{width:9px;height:9px}
- .mosaic{grid-template-columns:1fr}.mosaic .img{height:480px}.loupe{width:150px;height:150px;right:20px;bottom:20px}
+ .mosaic{grid-template-columns:1fr}.mosaic .img{padding:48px 20px}.print{width:300px}.loupe{left:145px;top:166px;width:140px;height:140px;border-width:5px;background-position:-409px -454px;background-size:660px auto}
  .mosaic .txt{padding:56px 22px}.mosaic h2{font-size:54px}
  .nots{padding:80px 0}.nots .wrap{grid-template-columns:1fr;gap:36px}.nots li{font-size:42px}
  .wrap{padding:0 22px}
  .plus .head{flex-direction:column;align-items:flex-start}.plus h2{font-size:44px}.plus .price{text-align:left}
  .stamps{grid-template-columns:repeat(3,1fr);gap:12px}.stamp b{font-size:17px}.stamp .in svg{width:30px;height:30px}.stamp .in{padding:8px}
- .qs .wrap{grid-template-columns:1fr;gap:32px}.qs h2{font-size:48px}.qa{grid-template-columns:1fr;gap:26px}
+ .qs{padding:72px 0 48px}.qs h2{font-size:48px;margin-bottom:32px}.qa{column-count:1}.qa>div{margin-bottom:26px}
  .end{padding:72px 16px}
  .card{aspect-ratio:auto;grid-template-columns:1fr;padding:26px;gap:26px;transform:rotate(-1deg)}.card .rule{height:1px}
  .card .msg h2{font-size:46px}.card .msg{gap:14px}.pmark{display:none}.pstamp{width:64px;height:80px}
@@ -383,7 +388,7 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
 
 <!-- 3 -->
 <section class="mosaic">
- <div class="img" role="img" aria-label="A finished photomosaic of a sunset over hills"><div class="loupe"></div></div>
+ <div class="img"><div class="print"><img src="/mosaic.jpg" width="780" height="1020" alt="A finished photomosaic: hundreds of small photos on a cream mat that together form a sunset over purple and green hills."><div class="loupe" aria-hidden="true"></div></div></div>
  <div class="txt">
   <h2 class="serif">Thirty ordinary days. One picture.</h2>
   <p>Every photo you each take becomes a tile. One of you secretly picks the picture, and it comes into focus a day at a time.</p>
