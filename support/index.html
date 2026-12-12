@@ -24,7 +24,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#0F1722;font-family:'DM Sans',system-ui,sans-serif;color:#EEF2F7}
 a{color:#F2C14E}
@@ -48,43 +48,24 @@ details p{margin:10px 0 0}
 footer{margin-top:72px;padding:32px 0 56px;border-top:1px solid rgba(255,255,255,0.14);font-size:14px;color:#B8C6D8;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:#B8C6D8}
 @media (max-width:600px){.wrap{padding:0 16px}h1{font-size:34px}}
-.site-nav a{color:#B8C6D8;text-decoration:none}.site-nav a:hover{color:#F2C14E}.site-nav>a:first-child{color:#EEF2F7}.site-nav .nav-cta{color:#F2C14E}
-@media (max-width:720px){.site-nav{flex-wrap:nowrap!important;padding:20px 16px!important}.nav-link{display:none}.nav-cta{white-space:nowrap;padding:10px 14px!important;font-size:14px}.site-nav>a:first-child span{font-size:20px!important}.site-nav>a:first-child svg{width:28px;height:31px}}
-@media (max-width:350px){.site-nav>a:first-child{gap:8px!important}.site-nav>a:first-child span{font-size:18px!important}.nav-cta{padding:9px 11px!important;font-size:13px}}
-.site-nav-bar{position:sticky;top:0;z-index:50;background:#0F1722;box-shadow:0 0 0 100vmax #0F1722;clip-path:inset(0 -100vmax -1px)}.site-nav-bar.scrolled{box-shadow:0 0 0 100vmax #0F1722,0 1px 0 100vmax rgba(238,242,247,0.08)}.site-nav-bar .site-nav{transition:padding .2s}.site-nav-bar.scrolled .site-nav{padding-top:12px!important;padding-bottom:12px!important}html{scroll-padding-top:88px}html body .site-nav-bar.site-nav-bar{position:sticky;z-index:50}
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<div class="wrap">
-
-</div>
-<div class="site-nav-bar"><div class="site-nav" style="max-width:1180px;margin:0 auto;padding:28px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
-<a href="/" style="display:flex;align-items:center;gap:12px;color:#EEF2F7">
-<svg viewBox="0 0 400 440" width="34" height="37" role="img" aria-label="Resonance logo: Big Ben and the Empire State Building joined along a diagonal">
+<nav class="nav">
+ <a class="mark" href="/"><svg viewBox="0 0 400 440" width="40" height="44" aria-hidden="true">
 <defs>
-<clipPath id="cl"><polygon points="0,0 184,0 212,440 0,440"/></clipPath>
-<clipPath id="cr"><polygon points="188,0 400,0 400,440 216,440"/></clipPath>
-<mask id="mb" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="440"><rect x="0" y="0" width="400" height="440" fill="#fff"/><rect x="94" y="250" width="5" height="34" fill="#000"/><rect x="94" y="300" width="5" height="34" fill="#000"/><rect x="94" y="350" width="5" height="34" fill="#000"/><rect x="111" y="250" width="5" height="34" fill="#000"/><rect x="111" y="300" width="5" height="34" fill="#000"/><rect x="111" y="350" width="5" height="34" fill="#000"/><circle cx="105" cy="189" r="27" fill="#000"/><path d="M88 140V118a5 5 0 0 1 10 0V140Z" fill="#000"/><path d="M112 140V118a5 5 0 0 1 10 0V140Z" fill="#000"/></mask>
-<mask id="me" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="440"><rect x="0" y="0" width="400" height="440" fill="#fff"/><rect x="246" y="350" width="2" height="54" fill="#000"/><rect x="260" y="350" width="2" height="54" fill="#000"/><rect x="274" y="350" width="2" height="54" fill="#000"/><rect x="288" y="350" width="2" height="54" fill="#000"/><rect x="302" y="350" width="2" height="54" fill="#000"/><rect x="316" y="350" width="2" height="54" fill="#000"/><rect x="330" y="350" width="2" height="54" fill="#000"/><rect x="344" y="350" width="2" height="54" fill="#000"/><rect x="260" y="288" width="2" height="48" fill="#000"/><rect x="272" y="288" width="2" height="48" fill="#000"/><rect x="284" y="288" width="2" height="48" fill="#000"/><rect x="296" y="288" width="2" height="48" fill="#000"/><rect x="308" y="288" width="2" height="48" fill="#000"/><rect x="320" y="288" width="2" height="48" fill="#000"/><rect x="330" y="288" width="2" height="48" fill="#000"/><rect x="272" y="208" width="2" height="66" fill="#000"/><rect x="284" y="208" width="2" height="66" fill="#000"/><rect x="296" y="208" width="2" height="66" fill="#000"/><rect x="308" y="208" width="2" height="66" fill="#000"/><rect x="318" y="208" width="2" height="66" fill="#000"/><rect x="282" y="160" width="2" height="38" fill="#000"/><rect x="292" y="160" width="2" height="38" fill="#000"/><rect x="302" y="160" width="2" height="38" fill="#000"/><rect x="310" y="160" width="2" height="38" fill="#000"/><rect x="289" y="130" width="2" height="20" fill="#000"/><rect x="295" y="130" width="2" height="20" fill="#000"/><rect x="301" y="130" width="2" height="20" fill="#000"/></mask>
+<clipPath id="cl1"><polygon points="0,0 184,0 212,440 0,440"/></clipPath>
+<clipPath id="cr1"><polygon points="188,0 400,0 400,440 216,440"/></clipPath>
+<mask id="mb1" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="440"><rect x="0" y="0" width="400" height="440" fill="#fff"/><rect x="94" y="250" width="5" height="34" fill="#000"/><rect x="94" y="300" width="5" height="34" fill="#000"/><rect x="94" y="350" width="5" height="34" fill="#000"/><rect x="111" y="250" width="5" height="34" fill="#000"/><rect x="111" y="300" width="5" height="34" fill="#000"/><rect x="111" y="350" width="5" height="34" fill="#000"/><circle cx="105" cy="189" r="27" fill="#000"/><path d="M88 140V118a5 5 0 0 1 10 0V140Z" fill="#000"/><path d="M112 140V118a5 5 0 0 1 10 0V140Z" fill="#000"/></mask>
+<mask id="me1" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="440"><rect x="0" y="0" width="400" height="440" fill="#fff"/><rect x="246" y="350" width="2" height="54" fill="#000"/><rect x="260" y="350" width="2" height="54" fill="#000"/><rect x="274" y="350" width="2" height="54" fill="#000"/><rect x="288" y="350" width="2" height="54" fill="#000"/><rect x="302" y="350" width="2" height="54" fill="#000"/><rect x="316" y="350" width="2" height="54" fill="#000"/><rect x="330" y="350" width="2" height="54" fill="#000"/><rect x="344" y="350" width="2" height="54" fill="#000"/><rect x="260" y="288" width="2" height="48" fill="#000"/><rect x="272" y="288" width="2" height="48" fill="#000"/><rect x="284" y="288" width="2" height="48" fill="#000"/><rect x="296" y="288" width="2" height="48" fill="#000"/><rect x="308" y="288" width="2" height="48" fill="#000"/><rect x="320" y="288" width="2" height="48" fill="#000"/><rect x="330" y="288" width="2" height="48" fill="#000"/><rect x="272" y="208" width="2" height="66" fill="#000"/><rect x="284" y="208" width="2" height="66" fill="#000"/><rect x="296" y="208" width="2" height="66" fill="#000"/><rect x="308" y="208" width="2" height="66" fill="#000"/><rect x="318" y="208" width="2" height="66" fill="#000"/><rect x="282" y="160" width="2" height="38" fill="#000"/><rect x="292" y="160" width="2" height="38" fill="#000"/><rect x="302" y="160" width="2" height="38" fill="#000"/><rect x="310" y="160" width="2" height="38" fill="#000"/><rect x="289" y="130" width="2" height="20" fill="#000"/><rect x="295" y="130" width="2" height="20" fill="#000"/><rect x="301" y="130" width="2" height="20" fill="#000"/></mask>
 </defs>
-<g clip-path="url(#cl)"><g transform="translate(95 0)"><g mask="url(#mb)"><rect x="40" y="410" width="130" height="6" fill="#1F4F8F"/><rect x="72" y="398" width="66" height="12" fill="#2F6FBF"/><rect x="78" y="230" width="54" height="170" fill="#2F6FBF"/><rect x="114" y="230" width="18" height="170" fill="#1F4F8F"/><rect x="68" y="150" width="74" height="80" fill="#2F6FBF"/><rect x="124" y="150" width="18" height="80" fill="#1F4F8F"/><rect x="64" y="142" width="82" height="10" fill="#2F6FBF"/><rect x="64" y="226" width="82" height="8" fill="#2F6FBF"/><rect x="76" y="98" width="58" height="44" fill="#2F6FBF"/><rect x="70" y="90" width="70" height="10" fill="#2F6FBF"/><polygon points="70,90 73,60 76,90" fill="#2F6FBF"/><polygon points="134,90 137,60 140,90" fill="#2F6FBF"/><polygon points="78,90 132,90 105,34" fill="#2F6FBF"/><polygon points="105,34 132,90 105,90" fill="#1F4F8F"/><rect x="104" y="12" width="2" height="24" fill="#2F6FBF"/><circle cx="105" cy="12" r="3" fill="#2F6FBF"/></g><circle cx="105" cy="189" r="22" fill="none" stroke="#2F6FBF" stroke-width="1.5"/><line x1="105" y1="189" x2="105" y2="172" stroke="#2F6FBF" stroke-width="3" stroke-linecap="round"/><line x1="105" y1="189" x2="117" y2="195" stroke="#2F6FBF" stroke-width="3" stroke-linecap="round"/><rect x="104" y="164" width="2" height="4" fill="#2F6FBF"/><rect x="104" y="210" width="2" height="4" fill="#2F6FBF"/><rect x="80" y="188" width="4" height="2" fill="#2F6FBF"/><rect x="126" y="188" width="4" height="2" fill="#2F6FBF"/></g></g>
-<g clip-path="url(#cr)"><g transform="translate(-95 0)"><g mask="url(#me)"><rect x="190" y="410" width="130" height="6" fill="#B07C0C"/><rect x="236" y="340" width="118" height="70" fill="#E0A21B"/><rect x="330" y="340" width="24" height="70" fill="#B07C0C"/><rect x="250" y="280" width="90" height="62" fill="#E0A21B"/><rect x="318" y="280" width="22" height="62" fill="#B07C0C"/><rect x="262" y="200" width="66" height="82" fill="#E0A21B"/><rect x="308" y="200" width="20" height="82" fill="#B07C0C"/><rect x="274" y="152" width="42" height="50" fill="#E0A21B"/><rect x="298" y="152" width="18" height="50" fill="#B07C0C"/><rect x="283" y="124" width="24" height="30" fill="#E0A21B"/><rect x="297" y="124" width="10" height="30" fill="#B07C0C"/><path d="M283 124Q295 104 307 124Z" fill="#E0A21B"/><polygon points="291,110 299,110 297,66 293,66" fill="#E0A21B"/><rect x="294" y="20" width="2" height="48" fill="#E0A21B"/></g></g></g>
-</svg>
-<span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:24px">Resonance</span>
-</a>
-<div class="nav-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:15px">
-<a class="nav-link" href="/#how" style="padding:12px 0">How it works</a>
-<a class="nav-link" href="/#features" style="padding:12px 0">Features</a>
-<a class="nav-link" href="/#privacy" style="padding:12px 0">Privacy</a>
-<a class="nav-link" href="/#faq" style="padding:12px 0">FAQ</a>
-<a class="nav-link" href="/founders/" style="padding:12px 0">Founders</a>
-<a class="nav-link" href="/plus/" style="padding:12px 0;color:#F2C14E">Resonance+</a>
-<a class="nav-link" href="https://sharedresonance.app" style="padding:12px 0">Open the app</a>
-<a class="nav-cta" href="/#join" style="padding:12px 20px;border:1.5px solid #F2C14E;border-radius:999px;color:#F2C14E;font-weight:700">Get early access</a>
-</div>
-</div></div>
-<div class="wrap">
-
+<g clip-path="url(#cl1)"><g transform="translate(95 0)"><g mask="url(#mb1)"><rect x="40" y="410" width="130" height="6" fill="#1F4F8F"/><rect x="72" y="398" width="66" height="12" fill="#2F6FBF"/><rect x="78" y="230" width="54" height="170" fill="#2F6FBF"/><rect x="114" y="230" width="18" height="170" fill="#1F4F8F"/><rect x="68" y="150" width="74" height="80" fill="#2F6FBF"/><rect x="124" y="150" width="18" height="80" fill="#1F4F8F"/><rect x="64" y="142" width="82" height="10" fill="#2F6FBF"/><rect x="64" y="226" width="82" height="8" fill="#2F6FBF"/><rect x="76" y="98" width="58" height="44" fill="#2F6FBF"/><rect x="70" y="90" width="70" height="10" fill="#2F6FBF"/><polygon points="70,90 73,60 76,90" fill="#2F6FBF"/><polygon points="134,90 137,60 140,90" fill="#2F6FBF"/><polygon points="78,90 132,90 105,34" fill="#2F6FBF"/><polygon points="105,34 132,90 105,90" fill="#1F4F8F"/><rect x="104" y="12" width="2" height="24" fill="#2F6FBF"/><circle cx="105" cy="12" r="3" fill="#2F6FBF"/></g><circle cx="105" cy="189" r="22" fill="none" stroke="#2F6FBF" stroke-width="1.5"/><line x1="105" y1="189" x2="105" y2="172" stroke="#2F6FBF" stroke-width="3" stroke-linecap="round"/><line x1="105" y1="189" x2="117" y2="195" stroke="#2F6FBF" stroke-width="3" stroke-linecap="round"/><rect x="104" y="164" width="2" height="4" fill="#2F6FBF"/><rect x="104" y="210" width="2" height="4" fill="#2F6FBF"/><rect x="80" y="188" width="4" height="2" fill="#2F6FBF"/><rect x="126" y="188" width="4" height="2" fill="#2F6FBF"/></g></g>
+<g clip-path="url(#cr1)"><g transform="translate(-95 0)"><g mask="url(#me1)"><rect x="190" y="410" width="130" height="6" fill="#B07C0C"/><rect x="236" y="340" width="118" height="70" fill="#E0A21B"/><rect x="330" y="340" width="24" height="70" fill="#B07C0C"/><rect x="250" y="280" width="90" height="62" fill="#E0A21B"/><rect x="318" y="280" width="22" height="62" fill="#B07C0C"/><rect x="262" y="200" width="66" height="82" fill="#E0A21B"/><rect x="308" y="200" width="20" height="82" fill="#B07C0C"/><rect x="274" y="152" width="42" height="50" fill="#E0A21B"/><rect x="298" y="152" width="18" height="50" fill="#B07C0C"/><rect x="283" y="124" width="24" height="30" fill="#E0A21B"/><rect x="297" y="124" width="10" height="30" fill="#B07C0C"/><path d="M283 124Q295 104 307 124Z" fill="#E0A21B"/><polygon points="291,110 299,110 297,66 293,66" fill="#E0A21B"/><rect x="294" y="20" width="2" height="48" fill="#E0A21B"/></g></g></g>
+</svg>Resonance</a>
+ <div class="nav-r"><a href="/founders/">Founders</a><a href="/plus/">Resonance+</a><a href="https://sharedresonance.app">Open the app</a><a class="pill" href="/#join">Get early access</a></div>
+</nav>
+<section class="band lead"><div class="wrap">
 <h1>Support</h1>
 <p class="lede">Something not working, or a question about how Resonance works? Start here.</p>
 
@@ -92,51 +73,34 @@ footer a{color:#B8C6D8}
 <p><strong>Email us:</strong> <a href="mailto:contact@sharedresonance.uk">contact@sharedresonance.uk</a><br>
 Tell us what phone you're on and what happened, and we'll get back to you.</p>
 </div>
-
+</div></section>
+<section class="band"><div class="wrap">
 <h2>Getting started</h2>
-<details>
-<summary>How do my partner and I pair up?<span aria-hidden="true">+</span></summary>
-<p>One of you signs up and opens <strong>Invite your partner</strong> to get a short code. The other signs up, chooses <strong>I have a code</strong>, and enters it. A space only ever holds two people.</p>
-</details>
-<details>
-<summary>I didn't get the confirmation email<span aria-hidden="true">+</span></summary>
-<p>Check your spam or promotions folder for an email from Resonance. If it isn't there after a few minutes, try signing up again with the same address to get a new link.</p>
-</details>
-<details>
-<summary>I forgot my password<span aria-hidden="true">+</span></summary>
-<p>On the sign-in screen, tap <strong>Forgot password</strong> and enter your email. The link in the email lets you choose a new password.</p>
-</details>
-
-<h2>Using Resonance</h2>
-<details>
-<summary>How does the daily photo hunt work?<span aria-hidden="true">+</span></summary>
-<p>Each day one of you picks a theme, taking turns. You each get the theme plus a few colours to find. Your photos stay hidden from each other until you've both posted, and each one becomes a tile in your monthly mosaic.</p>
-</details>
-<details>
-<summary>How does the word game work?<span aria-hidden="true">+</span></summary>
-<p>Send your partner a word, with a photo clue if you like. They guess it letter by letter: each guess shows which letters are in the right place (green), somewhere else in the word (a gold ring) or not in it at all (dark red hatching). Letters in the right place stay filled in, and a photo clue gets clearer with every guess. Solved words go into Your world.</p>
-</details>
-<details>
-<summary>I'm not getting notifications<span aria-hidden="true">+</span></summary>
-<p>In Resonance, open the menu and check <strong>Notifications</strong>. If it says they're blocked, tap it to open your phone's settings and allow notifications for Resonance.</p>
-</details>
-
-<h2>Your account and data</h2>
-<details>
-<summary>How do I delete my account?<span aria-hidden="true">+</span></summary>
-<p>Open the menu in the app and choose <strong>Delete my account</strong>. Your account, photos, answers and moods are removed straight away. If you can't get into the app, email us from the address you signed up with and we'll delete it for you.</p>
-</details>
-<details>
-<summary>Who can see what I share?<span aria-hidden="true">+</span></summary>
-<p>Only your partner. There's no feed, no public profile and no ads. The <a href="https://sharedresonance.app/privacy/">privacy policy</a> has the details.</p>
-</details>
-
-<footer>
-<span>Shared Resonance · © 2026</span>
-<span><a href="/">Home</a> &nbsp; <a href="https://sharedresonance.app/privacy/">Privacy policy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="mailto:contact@sharedresonance.uk">contact@sharedresonance.uk</a></span>
-</footer>
-
+<div class="qa two">
+<div><h3>How do my partner and I pair up?</h3><p>One of you signs up and opens <strong>Invite your partner</strong> to get a short code. The other signs up, chooses <strong>I have a code</strong>, and enters it. A space only ever holds two people.</p></div>
+<div><h3>I didn't get the confirmation email</h3><p>Check your spam or promotions folder for an email from Resonance. If it isn't there after a few minutes, try signing up again with the same address to get a new link.</p></div>
+<div><h3>I forgot my password</h3><p>On the sign-in screen, tap <strong>Forgot password</strong> and enter your email. The link in the email lets you choose a new password.</p></div>
 </div>
-<script>(function(){var b=document.querySelector(".site-nav-bar");if(!b)return;function f(){b.classList.toggle("scrolled",window.scrollY>8)}window.addEventListener("scroll",f,{passive:true});f()})();</script>
+</div></section>
+<section class="band alt"><div class="wrap">
+<h2>Using Resonance</h2>
+<div class="qa two">
+<div><h3>How does the daily photo hunt work?</h3><p>Each day one of you picks a theme, taking turns. You each get the theme plus a few colours to find. Your photos stay hidden from each other until you've both posted, and each one becomes a tile in your monthly mosaic.</p></div>
+<div><h3>How does the word game work?</h3><p>Send your partner a word, with a photo clue if you like. They guess it letter by letter: each guess shows which letters are in the right place (green), somewhere else in the word (a gold ring) or not in it at all (dark red hatching). Letters in the right place stay filled in, and a photo clue gets clearer with every guess. Solved words go into Your world.</p></div>
+<div><h3>I'm not getting notifications</h3><p>In Resonance, open the menu and check <strong>Notifications</strong>. If it says they're blocked, tap it to open your phone's settings and allow notifications for Resonance.</p></div>
+</div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Your account and data</h2>
+<div class="qa two">
+<div><h3>How do I delete my account?</h3><p>Open the menu in the app and choose <strong>Delete my account</strong>. Your account, photos, answers and moods are removed straight away. If you can't get into the app, email us from the address you signed up with and we'll delete it for you.</p></div>
+<div><h3>Who can see what I share?</h3><p>Only your partner. There's no feed, no public profile and no ads. The <a href="https://sharedresonance.app/privacy/">privacy policy</a> has the details.</p></div>
+</div>
+</div></section>
+<footer>
+ <span><b style="font-family:'Bricolage Grotesque';color:var(--text)">Shared Resonance</b> · © 2026</span>
+ <div><a href="https://sharedresonance.app/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="https://sharedresonance.app">Open the app</a><a href="mailto:contact@sharedresonance.uk">contact@sharedresonance.uk</a></div>
+</footer>
+<script>(function(){var n=document.querySelector(".nav");if(!n)return;function f(){n.classList.toggle("scrolled",window.scrollY>8)}window.addEventListener("scroll",f,{passive:true});f()})();</script>
 </body>
 </html>
