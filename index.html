@@ -41,8 +41,10 @@ a{color:inherit;text-decoration:none}
 /* the menu takes the text colour of the sky behind it: the name over the left sky, the links over the right */
 .nav .mark,.nav-r a{color:#EEF2F7;transition:color .6s}
 .nav-r{font-weight:500}
-/* frozen at the top: see-through over the skies at the very top, solid ink as soon as you scroll */
-.nav.solid{background:var(--ink);padding-top:14px;padding-bottom:14px;box-shadow:0 1px 0 rgba(238,242,247,.08)}
+/* frozen at the top and always see-through: nav.js colours each item for what is behind it */
+.nav.scrolled{padding-top:14px;padding-bottom:14px}
+.nav{isolation:isolate}.nav::before{content:"";position:absolute;inset:0 0 -28px;z-index:-1;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask:linear-gradient(#000 50%,transparent);mask:linear-gradient(#000 50%,transparent);opacity:0;transition:opacity .3s;pointer-events:none}.nav.scrolled::before{opacity:1}
+.nav .mark,.nav-r a{transition:color .35s}
 html{scroll-padding-top:90px}
 .nav-r a:hover{text-decoration:underline;text-underline-offset:4px}
 .nav-r .pill{padding:10px 18px;border-radius:999px;border:1.5px solid currentColor}
@@ -570,24 +572,8 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
     return { h: h, m: m, time: ((h + 11) % 12 + 1) + ':' + (m < 10 ? '0' : '') + m, ampm: h < 12 ? 'am' : 'pm' };
   }
 
-  // each menu item takes the text colour of whichever sky is behind it (the seam is at 48% across at the top; on phones the top sky is behind everything)
-  var TX = { night: '#EEF2F7', dawn: '#231E38', day: '#0F1722', dusk: '#2A1714' }, looks = ['night', 'dusk'];
-  var navItems = document.querySelectorAll('.nav .mark, .nav-r a');
-  function tintNav() {
-    var w = document.documentElement.clientWidth, phone = w <= 760;
-    navItems.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      el.style.color = solid ? TX.night : TX[looks[phone || r.left + r.width / 2 < w * 0.48 ? 0 : 1]];
-    });
-  }
-  window.addEventListener('resize', tintNav);
-  var nav = document.querySelector('.nav'), solid = false;
-  function freeze() {
-    var now = window.scrollY > 24;
-    if (now !== solid) { solid = now; nav.classList.toggle('solid', solid); tintNav(); }
-  }
-  window.addEventListener('scroll', freeze, { passive: true });
-  freeze();
+  // the menu colours itself for whatever is behind it (nav.js)
+  function tintNav() { if (window.navTint) window.navTint(); }
   function show() {
     var d = new Date(), labels = [];
     pair.forEach(function (c, i) {
@@ -595,7 +581,6 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
       var look = h < 5 || h >= 21 ? 'night' : h < 8 ? 'dawn' : h < 17 ? 'day' : 'dusk';
       var part = h < 5 || h >= 21 ? 'night' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
       sides[i].setAttribute('data-p', look);
-      looks[i] = look;
       // the sun is up from 5am to 9pm, the moon from 9pm to 5am; each climbs to its highest halfway
       var t = h + m / 60, sun = t >= 5 && t < 21, f = sun ? (t - 5) / 16 : ((t + 3) % 24) / 8;
       sides[i].style.setProperty('--x', f.toFixed(3));
@@ -759,5 +744,6 @@ input.aline::placeholder{color:rgba(15,23,34,.4)}
   document.querySelectorAll('.money[data-usd]').forEach(function (el) { el.textContent = el.getAttribute('data-usd'); });
 })();
 </script>
+<script src="/nav.js"></script>
 </body>
 </html>

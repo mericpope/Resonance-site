@@ -161,3 +161,9 @@ body.xmas .band.end,body.vday .band.end{background:transparent}
 .countdown b{font-family:'Instrument Serif',serif!important;font-weight:400!important;font-size:38px!important;line-height:1}
 body .hero{padding-top:32px}
 @media (max-width:760px){body .hero{padding-top:28px}}
+
+/* the menu is see-through on every page; nav.js picks each item's colour from what is behind it */
+.nav,.nav.scrolled,body.xmas .nav,body.vday .nav,body.xmas .nav.scrolled,body.vday .nav.scrolled{background:transparent;box-shadow:none}
+/* a soft blur that fades out downwards, so there is no hard edge */
+.nav{isolation:isolate}.nav::before{content:"";position:absolute;inset:0 0 -28px;z-index:-1;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask:linear-gradient(#000 50%,transparent);mask:linear-gradient(#000 50%,transparent);opacity:0;transition:opacity .3s;pointer-events:none}.nav.scrolled::before{opacity:1}
+.nav .mark,.nav-r a{transition:color .35s}
